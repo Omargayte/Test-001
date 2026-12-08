@@ -56,7 +56,8 @@ def archive_path(source: Path, archive_dir: Path) -> Path:
 def process_file(source: Path, archive_dir: Path) -> None:
     """Read and process a file, then archive it only after successful processing."""
     try:
-        initial_state = FileState(source.stat().st_size, source.stat().st_mtime_ns)
+        initial_stat = source.stat()
+        initial_state = FileState(initial_stat.st_size, initial_stat.st_mtime_ns)
         contents = source.read_text(encoding="utf-8")
         current_stat = source.stat()
         if FileState(current_stat.st_size, current_stat.st_mtime_ns) != initial_state:
